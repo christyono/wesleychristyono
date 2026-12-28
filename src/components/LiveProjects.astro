@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import monsaic from '../assets/projects/monsaic.png';
+import makan from '../assets/projects/makan.png';
+import { live } from '../data/site';
+interface Props { level?: 'h2' | 'h3' }
+const { level: H = 'h3' } = Astro.props;
+const shots = {
+  monsaic: { src: monsaic, alt: 'The Monsaic home page. Its headline reads “Stop buying stocks on vibes”.' },
+  makan: { src: makan, alt: 'Makan’s explore page: a list of restaurants with a named reviewer on each, beside a map.' },
+};
+---
+<ul class="live">
+  {live.map((p) => (
+    <li>
+      <a class="panel" href={p.url} data-tilt>
+        <Image src={shots[p.id].src} alt={shots[p.id].alt} widths={[480, 800, 1280]} sizes="(max-width: 860px) 92vw, 46vw" />
+        <span class="panel-text">
+          <H class="panel-name">{p.name}</H>
+          <span class="panel-line">{p.line}</span>
+          <span class="panel-detail">{p.detail}</span>
+          <span class="panel-go">Visit {p.url.replace('https://', '')}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+<script>
+  import '../scripts/tilt';
+</script>

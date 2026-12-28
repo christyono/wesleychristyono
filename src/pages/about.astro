@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import { links } from '../data/site';
+---
+<Base title="About" description="Wesley Christyono went from data infrastructure at Google to founding WayWay.">
+  <section class="page read">
+    <header>
+      <div>
+        <h1>About</h1>
+        <p class="lead">I’m Wesley, a founder and engineer. I run <a href={links.wayway}>WayWay</a>.</p>
+      </div>
+      <Figure n={11} class="read-figure" width={300} loading="eager" />
+    </header>
+    <div class="prose">
+      <p>I used to work on data infrastructure at Google. Google was never the end goal. It was a place to learn how to build infrastructure at global scale and understand how a company like Google operates.</p>
+      <p>Now I build products for people who have more information than they can use. <a href="https://monsaic.ai">Monsaic</a> does that for stocks and <a href="https://joinmakan.com">Makan</a> does it for dinner. I care whether a product works, and I also care whether the reasoning behind it holds up.</p>
+      <h2>Why there’s a violin on the home page</h2>
+      <p>I have 13 years of violin behind me, and the picture says something about the work too.</p>
+      <p>In 1787 Ernst Chladni published drawings of what happens when you scatter sand on a metal plate and draw a violin bow along its edge. The sand jumps off the parts that move and collects along the lines that stay still. Violin makers have used the same trick to check how a plate vibrates while they carve it.</p>
+      <p>The one here is a simplified computer model of a plate cut to the shape of a violin. Each note has its own pattern. Thousands of loose grains look like nothing until you play something, and then you can see what was there. I’d like software to do that with information.</p>
+      <h2>Say hello</h2>
+      <p>The best way to reach me is <a href={links.linkedin}>LinkedIn</a>. My public code is on <a href={links.github}>GitHub</a>.</p>
+    </div>
+  </section>
+</Base>

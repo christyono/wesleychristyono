@@ -1,0 +1,22 @@
+{
+  "name": "wesleychristyono",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --bun astro dev",
+    "build": "bun --bun astro build",
+    "preview": "bun --bun astro preview",
+    "check": "bun --bun astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "astro": "^7.5.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.188.0",
+    "typescript": "6"
+  }
+}

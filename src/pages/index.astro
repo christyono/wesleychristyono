@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EssayList from '../components/EssayList.astro';
+import LiveProjects from '../components/LiveProjects.astro';
+import Figure from '../components/Figure.astro';
+import { links, now, to } from '../data/site';
+
+const all = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+const published = all.some((e) => e.data.status === 'published');
+const essays = all.slice(0, 3);
+
+// Letters start with the widths of a standing wave, so the name looks right before any script runs.
+const words = ['Wesley', 'Christyono'].map((w) =>
+  [...w].map((ch, i) => {
+    const t = (i + 0.5) / w.length;
+    return { ch, t: t.toFixed(3), w: (100 + 36 * Math.sin(t * Math.PI * 3)).toFixed(1) };
+  }),
+);
+const updated = now.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const strings = ['G', 'D', 'A', 'E'];
+---
+<Base home description="Wesley Christyono is a founder and engineer who builds products and writes about how people make decisions, who they trust, and what they hand off to AI.">
+  <div class="stage" data-stage>
+    <div class="view">
+      <Figure n={1} class="plate-still" width={560} loading="eager" />
+      <canvas data-plate aria-hidden="true"></canvas>
+      <noscript><style is:inline>.plate-still { opacity: 0.7 !important; } .play { display: none !important; }</style></noscript>
+    </div>
+
+    <section class="hero" data-hero>
+      <h1 aria-label="Wesley Christyono">
+        {words.map((w) => (
+          <span class="word" aria-hidden="true">{w.map((l) => <span data-letter={l.t} style={`font-variation-settings:"wdth" ${l.w}`}>{l.ch}</span>)}</span>
+        ))}
+      </h1>
+      <div class="intro">
+        <p class="lead">I’m a founder and engineer. I build products and write about how people make decisions, who they trust, and what they hand off to AI.</p>
+        <p>
+          I used to work on data infrastructure at Google. Today I run <a href={links.wayway}>WayWay</a>, where I’m building <a href="https://monsaic.ai">Monsaic</a> and exploring new ideas.
+        </p>
+        <p class="ways">
+          <a href="#writing">{published ? 'Read my writing' : 'See what I’m writing'}</a>
+          <a href="#projects">Explore my projects</a>
+        </p>
+      </div>
+      <div class="play" role="group" aria-label="Play the violin">
+        <p>Play a string. The grains settle where the wood stays still.</p>
+        <div class="keys">
+          {strings.map((s, i) => <button type="button" data-string={i} aria-label={`Play the ${s} string`}>{s}</button>)}
+          <button type="button" class="mute" data-sound aria-pressed="false">Mute</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" data-story aria-labelledby="question">
+      <div class="story-view">
+        <p class="case" data-case>An investor has a pile of filings.</p>
+        <p class="case" data-case>A diner has 800 reviews.</p>
+        <p class="case" data-case>A founder has five AI agents proposing changes.</p>
+        <div class="case answer" data-case>
+          <h2 id="question">How do people decide what to trust when software gives them more options than they can evaluate?</h2>
+          <p>That’s the question I keep coming back to. I want to know what someone needs to see before they can act with confidence.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" id="writing">
+    <h2>Writing</h2>
+    <EssayList essays={essays} />
+    <p class="more"><a href={to('/writing/')}>All writing</a></p>
+  </section>
+
+  <section class="band" id="projects">
+    <h2>Projects</h2>
+    <LiveProjects />
+    <p class="more"><a href={to('/projects/')}>All projects</a></p>
+  </section>
+
+  <section class="band now" aria-labelledby="now">
+    <h2 id="now">Now</h2>
+    <dl>
+      <div><dt>What I’m working on</dt><dd>{now.focus}</dd></div>
+      <div><dt>What I’m trying to figure out</dt><dd>{now.question}</dd></div>
+    </dl>
+    <p class="quiet">Updated {updated}</p>
+  </section>
+
+  <section class="band close">
+    <p>If you’ve tried to solve one of these problems and reached a different conclusion, I’d love to hear from you.</p>
+    <a class="button" href={links.linkedin}>Message me on LinkedIn</a>
+  </section>
+</Base>
+<script>
+  import '../scripts/home';
+</script>

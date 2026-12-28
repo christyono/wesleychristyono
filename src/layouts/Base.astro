@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/instrument-sans/standard.css';
+import '../styles/site.css';
+import { links, to } from '../data/site';
+interface Props { title?: string; description: string; home?: boolean; type?: 'website' | 'article' }
+const { title, description, home = false, type = 'website' } = Astro.props;
+const full = title ? `${title} | Wesley Christyono` : 'Wesley Christyono, founder and engineer';
+const here = Astro.url.pathname;
+const url = new URL(here, Astro.site);
+const nav = [
+  ['Writing', '/writing/'],
+  ['Projects', '/projects/'],
+  ['About', '/about/'],
+];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Wesley Christyono',
+  url: new URL(to('/'), Astro.site).href,
+  jobTitle: 'Founder and engineer',
+  worksFor: { '@type': 'Corporation', name: 'WayWay, Corp.', url: links.wayway },
+  sameAs: [links.linkedin, links.github],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#04262c" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(to('/og.png'), Astro.site)} />
+    <meta property="og:image:alt" content="A glass violin with grains settled in a pattern, beside the name Wesley Christyono" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={to('/apple-touch-icon.png')} />
+    {home && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      {home ? <span class="mark" aria-hidden="true"></span> : <a class="mark" href={to('/')}>Wesley Christyono</a>}
+      <nav aria-label="Main">
+        {nav.map(([label, path]) => (
+          <a href={to(path)} aria-current={here.startsWith(to(path)) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <p>Wesley Christyono</p>
+      <ul>
+        <li><a href={links.linkedin}>LinkedIn</a></li>
+        <li><a href={links.github}>GitHub</a></li>
+        <li><a href={links.wayway}>WayWay</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

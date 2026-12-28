@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EssayList from '../../components/EssayList.astro';
+const all = await getCollection('writing');
+const out = all.filter((e) => e.data.status === 'published').sort((a, b) => +b.data.date! - +a.data.date!);
+const coming = all.filter((e) => e.data.status === 'planned').sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Writing" description="Essays by Wesley Christyono about decisions, trust, and what people hand off to AI.">
+  <section class="page">
+    <h1>Writing</h1>
+    <p class="lead">Essays about how people make decisions, who they trust, and what they hand off to AI.</p>
+    {out.length > 0 && <EssayList essays={out} level="h2" />}
+    {out.length > 0 && coming.length > 0 && <h2 class="split">In progress</h2>}
+    {coming.length > 0 && <EssayList essays={coming} level={out.length ? 'h3' : 'h2'} />}
+  </section>
+</Base>

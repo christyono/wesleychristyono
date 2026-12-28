@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+import { to } from '../data/site';
+interface Props { essays: CollectionEntry<'writing'>[]; level?: 'h2' | 'h3' }
+const { essays, level: H = 'h3' } = Astro.props;
+const day = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<ul class="essays">
+  {essays.map(({ id, data }) => (
+    <li class:list={['essay', { out: data.status === 'published' }]}>
+      <Figure n={data.figure} class="essay-figure" width={170} />
+      <div>
+        <H class="essay-title">
+          {data.status === 'published' ? <a href={to(`/writing/${id}/`)}>{data.title}</a> : data.title}
+        </H>
+        <p>{data.summary}</p>
+        <p class="quiet">
+          {data.status === 'published' && data.date ? <time datetime={data.date.toISOString().slice(0, 10)}>{day(data.date)}</time> : 'In progress'}
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>
