@@ -27,6 +27,7 @@ a:hover { color: var(--amber); }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 2px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; text-wrap: balance; }
 p { text-wrap: pretty; }
+:is(h1, h2, h3):focus-within { opacity: 1 !important; }
 .quiet { color: var(--soft); font-size: 1rem; }
 .lead { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); line-height: 1.4; }
 .skip { position: absolute; left: -999px; z-index: 10; background: var(--ice); color: var(--deep); padding: 0.75rem 1rem; }

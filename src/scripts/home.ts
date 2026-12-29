@@ -35,12 +35,12 @@ function shapeName(energy: number, time: number) {
   }
 }
 
-function play(string: number, zone: number, sound: boolean) {
+function play(string: number, zone: number, sound: boolean, force = 0.5 + Math.random() * 0.2) {
   plate?.play(string * 3 + zone, string);
   humps = 2 + string + zone;
   swing = NaN;
   if (still) shapeName(0, 0);
-  if (sound && !muted) pluck(string, zone, sound && heard ? 1 : 0.8);
+  if (sound && !muted) pluck(string, zone, force);
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-string]').forEach((b) => {
@@ -95,7 +95,7 @@ function onScroll() {
 // ---- pointer: cross a string to pluck it -----------------------------------
 const STRINGS = [-0.1125, -0.0375, 0.0375, 0.1125];
 const zoneAt = (y: number) => (y > 0.75 ? 0 : y > 0.35 ? 1 : 2);
-let prev: { x: number; y: number } | null = null;
+let prev: { x: number; y: number; t: number } | null = null;
 let lastPluck = 0;
 
 addEventListener(
@@ -107,13 +107,16 @@ addEventListener(
       prev = null;
       return;
     }
-    const now = plate.locate(e.clientX, e.clientY);
+    const spot = plate.locate(e.clientX, e.clientY);
+    const now = spot && { ...spot, t: e.timeStamp };
     if (now && prev && now.y > -0.05 && now.y < 1.5) {
       const from = prev.x;
       const s = STRINGS.findIndex((x) => (from < x && now.x >= x) || (from > x && now.x <= x));
       if (s >= 0 && e.timeStamp - lastPluck > 90) {
         lastPluck = e.timeStamp;
-        play(s, zoneAt(now.y), heard);
+        // A faster stroke is a harder pluck.
+        const speed = Math.abs(now.x - prev.x) / Math.max(1, now.t - prev.t);
+        play(s, zoneAt(now.y), heard, Math.min(1, 0.25 + speed * 180));
       }
     }
     prev = now;
