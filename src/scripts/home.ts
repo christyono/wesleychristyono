@@ -35,12 +35,13 @@ function shapeName(energy: number, time: number) {
   }
 }
 
+/** The note is always the open string. `zone` only picks which of its three patterns forms. */
 function play(string: number, zone: number, sound: boolean, force = 0.5 + Math.random() * 0.2) {
   plate?.play(string * 3 + zone, string);
   humps = 2 + string + zone;
   swing = NaN;
   if (still) shapeName(0, 0);
-  if (sound && !muted) pluck(string, zone, force);
+  if (sound && !muted) pluck(string, force);
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-string]').forEach((b) => {
@@ -48,7 +49,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-string]').forEach((b) => {
   b.addEventListener('click', () => {
     heard = true;
     play(Number(b.dataset.string), zone, true);
-    zone = (zone + 1) % 3; // each press moves up the string
+    zone = (zone + 1) % 3; // each press shows the string's next pattern
   });
 });
 

@@ -44,6 +44,6 @@ project: makan      # optional: links the essay to that project
 
 ## How the violin works
 
-`tools/modes.py` solves for the standing waves of a thin sheet cut to the outline in `src/data/outline.json`. It is a simplified model, not a measurement of a real violin. The browser reads the twelve patterns it saves, throws grains off the parts that move, and lets them collect where the plate stays still. Sound is generated in the browser, and only after someone plays a string: a plucked-string model (extended Karplus-Strong) feeds a set of violin body resonances. The strings are tuned from A = 442 Hz in pure fifths, and `bun tools/tuning.ts` checks all twelve notes.
+`tools/modes.py` solves for the standing waves of a thin sheet cut to the outline in `src/data/outline.json`. It is a simplified model, not a measurement of a real violin. The browser reads the twelve patterns it saves, throws grains off the parts that move, and lets them collect where the plate stays still. Sound is generated in the browser, and only after someone plays a string: a plucked-string model (extended Karplus-Strong) feeds a set of violin body resonances. The strings are tuned from A = 442 Hz in pure fifths, and `bun tools/tuning.ts` checks all four.
 
 People who ask their device for less motion get the settled pattern with nothing moving.

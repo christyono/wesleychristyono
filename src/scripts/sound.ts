@@ -42,11 +42,11 @@ function start(): AudioContext {
 }
 
 /** `force` runs from 0 (a brush) to 1 (a snap): harder is brighter as well as louder. */
-export function pluck(string: number, stop: number, force = 0.6) {
+export function pluck(string: number, force = 0.6) {
   const ac = start();
   if (ac.state === 'suspended') void ac.resume();
   // Made fresh each time, so no two plucks are identical.
-  const wave = renderPluck(ac.sampleRate, string, stop, force) as Float32Array<ArrayBuffer>;
+  const wave = renderPluck(ac.sampleRate, string, force) as Float32Array<ArrayBuffer>;
   const buf = ac.createBuffer(1, wave.length, ac.sampleRate);
   buf.copyToChannel(wave, 0);
   const src = ac.createBufferSource();

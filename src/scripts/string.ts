@@ -10,8 +10,6 @@
 export const A4 = 442;
 /** Tuned the way a violinist does it: from A, in pure fifths. G3 D4 A4 E5. */
 export const OPEN = [(A4 * 4) / 9, (A4 * 2) / 3, A4, (A4 * 3) / 2];
-/** Three hand positions: open, a whole tone up, a fifth up. Also pure intervals. */
-export const STOPS = [1, 9 / 8, 3 / 2];
 
 const TAU = Math.PI * 2;
 
@@ -115,18 +113,16 @@ function pull(l: Loop, where: number, soft: number, grit: number) {
 }
 
 /** One pluck as it reaches the bridge. `force` runs from 0 (a brush) to 1 (a snap). */
-export function renderPluck(rate: number, string: number, stop: number, force: number): Float32Array {
-  const freq = OPEN[string] * STOPS[stop];
-  // A finger on the string soaks up energy, so stopped notes are shorter.
-  const held = stop === 0 ? 1 : 0.62;
+export function renderPluck(rate: number, string: number, force: number): Float32Array {
+  const freq = OPEN[string];
   const [ring, high] = RING[string];
   // Plucked over the end of the fingerboard, never in quite the same place.
   const where = 0.2 + Math.random() * 0.08;
   const soft = Math.exp((-TAU * (1500 + 3200 * force)) / rate);
 
   // A string swings up-down and side to side. The two drift apart very slightly.
-  const main = makeLoop(rate, freq, ring * held, high * held);
-  const side = makeLoop(rate, freq * 1.0005, ring * held * 1.5, high * held);
+  const main = makeLoop(rate, freq, ring, high);
+  const side = makeLoop(rate, freq * 1.0005, ring * 1.5, high);
   pull(main, where, soft, 0.05);
   pull(side, where, soft, 0.05);
 
@@ -135,7 +131,7 @@ export function renderPluck(rate: number, string: number, stop: number, force: n
     (l) => l !== null,
   );
 
-  const out = new Float32Array(Math.ceil(rate * Math.min(2.2, ring * held * 1.25 + 0.2)));
+  const out = new Float32Array(Math.ceil(rate * Math.min(2.2, ring * 1.25 + 0.2)));
   let thump = 0;
   for (let i = 0; i < out.length; i++) {
     const s = tick(main, 0) + 0.28 * tick(side, 0);
